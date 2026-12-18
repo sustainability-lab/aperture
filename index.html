@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APERTURE · ICLR 2027 · Sustainability Lab</title>
+<meta name="description" content="Follow a chimney through four satellite views and see how APERTURE identifies industrial sites from their parts without task-specific training.">
+<meta property="og:title" content="APERTURE · Can you spot the chimney?">
+<meta property="og:description" content="Training-free multiscale concept bottlenecks for fine-grained remote sensing recognition · ICLR 2027">
+<meta property="og:image" content="https://sustainability-lab.github.io/aperture/images/share.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="page.js"></script>
+</head>
+<body>
+<header><a href="https://sustainability-lab.github.io/"><img src="images/logo-light.svg" width="177" height="34" alt="Sustainability Lab"></a>
+<nav><a href="#results">Results</a><a href="#citation">Cite</a><a href="https://openreview.net/pdf?id=KKXY4FEKLp">Paper ↗</a></nav></header>
+<main>
+<section class="hero">
+<div>
+<small>ICLR 2027 &nbsp; / &nbsp; Main track</small>
+<h1>APERTURE</h1>
+<p class="title">Training-Free Multiscale Concept Bottlenecks for Fine-Grained Remote Sensing Recognition</p>
+<p class="authors"><a href="https://openreview.net/profile?id=~Rishabh_Mondal1">Rishabh Mondal</a>¹ &nbsp; <a href="https://openreview.net/profile?id=~Nipun_Batra1">Nipun Batra</a>¹ &nbsp; <a href="https://openreview.net/profile?id=~Utkarsh_Mall1">Utkarsh Mall</a>²</p>
+<p class="aff">¹ IIT Gandhinagar &nbsp; · &nbsp; ² MBZUAI</p>
+<p class="intro">Can you spot the chimney? From above, a power plant fills the frame. Its chimney takes up a fraction of a percent. APERTURE searches for each part at the scale where you can see it, then uses those findings to identify the facility.</p>
+<div class="links"><a class="primary" href="https://openreview.net/pdf?id=KKXY4FEKLp">Read the paper ↗</a><a href="https://openreview.net/forum?id=KKXY4FEKLp">OpenReview ↗</a></div>
+</div>
+<figure>
+<div id="scene" role="img" aria-label="Power plant seen from above. The next view is the lower left quadrant."><span id="box"></span><b id="scale">4,096 × 4,096 px</b></div>
+<div class="steps" aria-label="Select a view" role="group">
+<button aria-pressed="true">1×</button><button aria-pressed="false">2×</button><button aria-pressed="false">4×</button><button aria-pressed="false">8×</button>
+</div>
+<figcaption aria-live="polite">Select 2× to follow the yellow square towards the chimney.</figcaption>
+</figure>
+</section>
+<section class="split">
+<div><small>01 &nbsp; / &nbsp; Method</small><h2>Where should the model look?</h2></div>
+<div><p>Start with a list of visible clues for each facility type. For a power plant these might include a cooling tower, an ash pond and a chimney. Each clue, or <em>concept</em>, has a target crop size called its <strong>home scale</strong>.</p>
+<p>For the chimney above, a frozen vision-language model picks one of four quadrants, then repeats the choice until the view is 512 pixels wide. A separate question asks whether the chimney is visible. The model can still answer no.</p>
+<p>APERTURE turns the probabilities of “yes” and “no” into a score. In the main experiment the full image contributes 75% and the crop contributes 25%. We average the concept scores for each facility type and choose the highest. You can inspect the crops that contributed to that decision.</p>
+<aside>Interactive example adapted from Figure 3 of the paper. Yellow outlines mark the next view and, at 8×, the chimney. Imagery from Esri World Imagery Wayback.</aside></div>
+</section>
+<section class="split" id="results">
+<div><small>02 &nbsp; / &nbsp; SiFC benchmark</small><h2>What does the closer look add?</h2>
+<p>We tested 800 satellite images from China, India and the United States. The Satellite image Facility Concepts (SiFC) benchmark covers six types of industrial sites.</p></div>
+<div>
+<h3>Facility recognition · macro-F1</h3>
+<div class="bars">
+<div style="--value:70.40%">Gemma 4 31B · class names <b>70.40%</b></div>
+<div style="--value:78.62%">Concepts · full image <b>78.62%</b></div>
+<div style="--value:80.19%">APERTURE · full image + crop <b>80.19%</b></div>
+</div>
+<p>Describing the parts accounts for most of the gain. Searching for them adds another 1.57 percentage points and gives us a location to check.</p>
+<aside><a href="https://openreview.net/pdf?id=KKXY4FEKLp">Table 1</a> · Same backbone, 224 × 224 inputs. Macro-F1 gives each class equal weight.</aside>
+</div>
+</section>
+<section class="split">
+<div><small>03 &nbsp; / &nbsp; During peer review</small><h2>Did the search land on the part?</h2>
+<p>We drew boxes around visible parts across all 800 images. Then we checked how often the centre of each view fell inside an annotated box.</p></div>
+<div>
+<h3>Centre-hit rate by facility type</h3>
+<div class="legend">Full image <strong>APERTURE</strong></div>
+<div id="chart">
+<div>Power plant<i style="--a:7.8%;--b:66.82%"></i><span>3.90%</span><b>33.41%</b></div>
+<div>Nuclear plant<i style="--a:44.82%;--b:62.44%"></i><span>22.41%</span><b>31.22%</b></div>
+<div>Sewage treatment<i style="--a:42.98%;--b:77.7%"></i><span>21.49%</span><b>38.85%</b></div>
+<div>Oil refinery<i style="--a:20.98%;--b:78.8%"></i><span>10.49%</span><b>39.40%</b></div>
+<div>LNG terminal<i style="--a:6.24%;--b:90.4%"></i><span>3.12%</span><b>45.20%</b></div>
+<div>Iron and steel<i style="--a:9.12%;--b:45.94%"></i><span>4.56%</span><b>22.97%</b></div>
+</div>
+<p>Across the six classes, the mean hit rate rose from <strong>11.00% to 35.17%</strong>. That still leaves many misses. Searching also took about 4.8 times as long as the full image alone on one A100 GPU.</p>
+<aside>Author responses · <a href="https://openreview.net/forum?id=KKXY4FEKLp&amp;noteId=YLJ4WGQvH3">Full localization test</a> · <a href="https://openreview.net/forum?id=KKXY4FEKLp&amp;noteId=RmvhvQ8QaD">Inference cost</a></aside>
+</div>
+</section>
+<section class="split">
+<div><small>04 &nbsp; / &nbsp; Field application</small><h2>What if the technology changes?</h2></div>
+<div><p>When brick kilns switch to zigzag firing, the visual clues change. At 100 sites that had converted, we added descriptions of zigzag kilns and kept the model weights fixed. The mean conversion score rose from <strong>0.343 to 0.727</strong>.</p><aside>Figure 4 · These scores measure the model’s response to the change. They do not measure emissions.</aside></div>
+</section>
+<section class="split" id="citation"><div><small>05 &nbsp; / &nbsp; Citation</small><h2>Use this work</h2><a href="aperture.bib" download>Download BibTeX ↓</a></div>
+<pre>
+@inproceedings{mondal2027aperture,
+  title = {{APERTURE}: Training-Free Multiscale Concept Bottlenecks for Fine-Grained Remote Sensing Recognition},
+  author = {Mondal, Rishabh and Batra, Nipun and Mall, Utkarsh},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
+  url = {https://openreview.net/forum?id=KKXY4FEKLp}
+}
+</pre></section></main><footer>© Sustainability Lab, IIT Gandhinagar <a href="#">Back to top ↑</a></footer></body></html>

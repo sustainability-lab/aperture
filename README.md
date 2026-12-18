@@ -1,0 +1,7 @@
+# APERTURE · ICLR 2027
+
+Static project page for Rishabh Mondal, Nipun Batra and Utkarsh Mall. Run `python3 -m http.server 8000` here and visit http://localhost:8000/. No build step. GitHub Pages serves the root of main.
+
+The four views are a walkthrough of [Figure 3](https://openreview.net/pdf?id=KKXY4FEKLp), arranged by row (1×, 2× on top, 4×, 8× below). The UI adds outlines to guide the reader. This is a paper illustration, not live inference. Image source is Esri World Imagery Wayback. The paper is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party imagery retains its own terms.
+
+Recognition and conversion results are from Table 1 and Figure 4. The [full localization analysis](https://openreview.net/forum?id=KKXY4FEKLp&noteId=YLJ4WGQvH3) and [timings](https://openreview.net/forum?id=KKXY4FEKLp&noteId=RmvhvQ8QaD) come from the author responses. The title follows the revised PDF.
