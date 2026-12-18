@@ -6,4 +6,4 @@ The four views are a walkthrough of [Figure 3](https://openreview.net/pdf?id=KKX
 
 Recognition and conversion results are from Table 1 and Figure 4. The [full localization analysis](https://openreview.net/forum?id=KKXY4FEKLp&noteId=YLJ4WGQvH3) and [timings](https://openreview.net/forum?id=KKXY4FEKLp&noteId=RmvhvQ8QaD) come from the author responses. The title follows the revised PDF.
 
-The concept sliders use illustrative values to demonstrate averaging. The removal experiment uses Figure 5 of the paper. Each listed value is the APERTURE mean across 15 images. The four views show one of those sites with cumulative edits, with outlines added for clarity.
+The concept bottleneck examples use the original views in Figures 5, 8 and 10. The removal viewer shows the four stages in each of Figures 5–10, in figure order. Each displayed score is the reported APERTURE mean across 15 images. The images illustrate a single site per facility type.

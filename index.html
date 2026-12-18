@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/favicon.svg">
-<link rel="stylesheet" href="style.css?v=4">
-<script defer src="page.js?v=4"></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script defer src="page.js?v=5"></script>
 </head>
 <body>
 <header><a href="https://sustainability-lab.github.io/"><img src="images/logo-light.svg" width="177" height="34" alt="Sustainability Lab"></a>
@@ -24,7 +24,7 @@
 <p class="authors"><a href="https://openreview.net/profile?id=~Rishabh_Mondal1">Rishabh Mondal</a><sup>1</sup> &nbsp; <a href="https://openreview.net/profile?id=~Nipun_Batra1">Nipun Batra</a><sup>1</sup> &nbsp; <a href="https://openreview.net/profile?id=~Utkarsh_Mall1">Utkarsh Mall</a><sup>2</sup></p>
 
 <p class="aff"><sup>1</sup> IIT Gandhinagar &nbsp; <sup>2</sup> Mohamed bin Zayed University of Artificial Intelligence</p>
-<div class="links"><a href="https://openreview.net/pdf?id=KKXY4FEKLp">Paper ↗</a><a href="https://openreview.net/forum?id=KKXY4FEKLp">OpenReview ↗</a><a href="#video">▶ Video</a><a href="#citation">BibTeX</a></div>
+<div class="links"><a href="https://openreview.net/pdf?id=KKXY4FEKLp">Paper ↗</a><a href="https://openreview.net/forum?id=KKXY4FEKLp">OpenReview ↗</a><a href="#video">▶ Video (4K)</a><a href="#citation">BibTeX</a></div>
 </section>
 <figure class="teaser">
 <div class="strip"><button data-level="0" aria-label="Enlarge 1× view"><span>1×</span></button><button data-level="1" aria-label="Enlarge 2× view"><span>2×</span></button><button data-level="2" aria-label="Enlarge 4× view"><span>4×</span></button><button data-level="3" aria-label="Enlarge 8× view"><span>8×</span></button></div>
@@ -40,12 +40,12 @@
 <section id="video">
 <h2>Video overview</h2>
 <div class="player">
-<a class="watch" href="https://www.youtube.com/watch?v=ArBkJPUCtKU" aria-label="Play the APERTURE video">
+<a class="watch" href="https://www.youtube.com/watch?v=YsW1SKVREFE" aria-label="Play the APERTURE video">
 <img src="images/video.jpg" width="1280" height="720" alt="Can you spot the chimney? Satellite view of a coal power plant and an enlarged chimney.">
 <span aria-hidden="true">▶</span>
 </a>
 </div>
-<aside>English captions available · <a href="https://youtu.be/ArBkJPUCtKU">Watch on YouTube ↗</a></aside>
+<aside>4K · English captions available · <a href="https://youtu.be/YsW1SKVREFE">Watch on YouTube ↗</a></aside>
 </section>
 <section class="abstract"><h2>Abstract</h2>
 <p>Recognising an industrial facility from space often depends on small components that disappear when a satellite image is resized. APERTURE is a training-free concept bottleneck model that identifies facilities through their visible parts. For each part, a pretrained vision-language model searches for a region at the appropriate scale. It scores the part in both that region and the full image. These scores determine the prediction, so a reader can inspect the evidence for each component.</p>
@@ -53,23 +53,17 @@
 <section id="concepts">
 <small>01 &nbsp; / &nbsp; Method</small>
 <h2>What is a concept bottleneck?</h2>
-<p>A concept is a feature we can name and check in the image. The model first scores the evidence for each feature. Only those scores reach the classifier. That restriction is the bottleneck.</p>
-<div class="experiment">
-<figure><img src="images/concepts.webp" width="825" height="825" alt="A coal power plant. The coal yard is on the upper right, the cooling towers on the lower left, and the chimney near the centre."></figure>
-<form id="scores" autocomplete="off">
-<h3>Try changing the evidence</h3>
-<p>Suppose the model mistook a shadow for a chimney. Drag the chimney slider to 0.10. The plant score will fall from 0.80 to 0.60.</p>
-<label for="yard">Coal yard <output for="yard">0.90</output><input id="yard" type="range" disabled min="0" max="100" value="90"></label>
-<label for="towers">Cooling towers <output for="towers">0.80</output><input id="towers" type="range" disabled min="0" max="100" value="80"></label>
-<label for="stack">Chimney <output for="stack">0.70</output><input id="stack" type="range" disabled min="0" max="100" value="70"></label>
-<div class="mean">Coal power plant score <output id="mean" for="yard towers stack">0.80</output></div>
-<div class="score-track" aria-hidden="true"><div id="fill"></div></div>
-<div id="equation">(0.90 + 0.80 + 0.70) ÷ 3 = 0.80</div>
-<noscript>Enable JavaScript to adjust the scores.</noscript>
-<button type="reset">Reset scores</button>
-</form>
+<p>Imagine teaching someone to recognise a bird. You might first ask about the shape of its beak and the colour of its wings. Could they identify the species from those answers alone?</p>
+<p>A concept bottleneck model works in two steps. Given an image <var>x</var>, it predicts a list of human-readable attributes <var>ĉ</var>. A classifier uses only those estimates to predict the label <var>ŷ</var>. Every piece of information used for classification has to pass through that list. This is the bottleneck.</p>
+<div class="pipeline" aria-label="Image to predicted concepts to predicted class">
+<div><var>x</var>Input image</div><span>→</span><div><var>ĉ</var>Predicted concepts</div><span>→</span><div><var>ŷ</var>Predicted class</div>
 </div>
-<aside>Illustration with three adjustable scores. APERTURE averages all the concepts for each candidate class and selects the class with the highest mean. The sliders do not run the model.</aside>
+<div class="examples">
+<figure><img src="images/edits/0.webp" width="404" height="284" alt="Power plant with dark coal stockpiles on the left and two cooling towers on the right"><figcaption><small>Concepts</small>Coal stockpile, cooling towers and a chimney<strong>Coal power plant</strong></figcaption></figure>
+<figure><img src="images/edits/12.webp" width="404" height="282" alt="Waterfront facility with a jetty and large cylindrical storage tanks"><figcaption><small>Concepts</small>Jetty, LNG storage tanks and a regasification area<strong>LNG terminal</strong></figcaption></figure>
+<figure><img src="images/edits/20.webp" width="404" height="272" alt="Rows of rectangular basins and circular clarifiers"><figcaption><small>Concepts</small>Sludge digesters, aeration basins and circular clarifiers<strong>Sewage treatment plant</strong></figcaption></figure>
+</div>
+<aside>Examples from SiFC. We show a few characteristic concepts for each class. In APERTURE, each concept has a score reflecting the visual evidence for it.</aside>
 </section>
 <section class="split">
 <div><h2>How does APERTURE find each part?</h2><p>Each concept has a target crop size, its <em>home scale</em>. A wide view captures the coal yard. A tighter crop reveals the chimney.</p></div>
@@ -120,15 +114,12 @@
 <section id="removal">
 <small>04 &nbsp; / &nbsp; Visual intervention</small>
 <h2>What happens when we erase the parts?</h2>
-<p>Changing a score tells us how the classifier works. Changing the image tests whether the model actually responds to the visual evidence. Step through the cumulative edits below.</p>
-<div class="experiment">
-<figure><div class="edited-view"><img id="edited" width="404" height="284" src="images/remove0.webp" alt="Original coal plant with stockpile, cooling towers and chimney"><span aria-hidden="true"></span></div><figcaption id="stage">Original image</figcaption></figure>
-<div class="measure"><h3>Mean coal power plant score</h3>
-<output id="measured">0.9736</output><meter min="0" max="1" value="0.9736" aria-label="Mean coal power plant score"></meter>
-<div class="editSteps" role="group" aria-label="Cumulative image edits">
-<button aria-pressed="true">Original</button><button aria-pressed="false">− Chimney</button><button aria-pressed="false">− Towers</button><button aria-pressed="false">− Stockpile</button>
-</div></div></div>
-<aside>Figure 5 · One example site is shown. Each score is the mean over 15 coal power plant images at that step. The yellow outline marks the latest edit.</aside>
+<p>Does the model rely on the parts it identifies? We digitally removed three components in sequence. Select a facility to see how its score changes as the evidence disappears.</p>
+<div id="facilities" role="group" aria-label="Choose a facility"></div>
+<div id="sequence"></div>
+<p id="finding" aria-live="polite"></p>
+<aside><a href="https://openreview.net/pdf?id=KKXY4FEKLp">Figures 5–10</a> · Each sequence shows one example site. Scores are means over 15 images of that facility type. Edits are cumulative. Select an image to enlarge it.</aside>
+<dialog id="detail" aria-label="Enlarged example"><form method="dialog"><button>Close ×</button></form><img src="images/edits/0.webp" alt=""><p></p></dialog>
 </section>
 <section class="split">
 <div><small>05 &nbsp; / &nbsp; Field application</small><h2>What if the technology changes?</h2><figure><img loading="lazy" src="images/kiln.webp" alt="The same brick kiln in 2019 and after conversion to zigzag firing in 2025"><figcaption>2019 · Fixed chimney &nbsp; → &nbsp; 2025 · Zigzag</figcaption></figure></div>
