@@ -13,6 +13,29 @@ buttons.forEach((button, index) => button.addEventListener('click', () => {
   Object.assign(document.querySelector('#box').style, {left, top, width: index === 3 ? '22%' : '50%'});
   const size = (4096 >> index).toLocaleString('en-US');
   document.querySelector('#scale').textContent = size + ' × ' + size + ' px';
-  document.querySelector('figcaption').textContent = description;
+  document.querySelector('#explain').textContent = description;
   buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
 }));
+
+const viewer = document.querySelector('dialog');
+document.querySelectorAll('.strip button').forEach((tile, index) => {
+  tile.addEventListener('click', () => {
+    viewer.showModal();
+    buttons[index].click();
+    buttons[index].focus();
+  });
+});
+viewer.addEventListener('click', event => {
+  if (event.target === viewer) {
+    const rect = viewer.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
+  }
+});
+viewer.addEventListener('keydown', event => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  const current = [...buttons].findIndex(b => b.getAttribute('aria-pressed') === 'true');
+  const next = buttons[(current + (event.key === 'ArrowLeft' ? 3 : 1)) % 4];
+  next.click();
+  next.focus();
+});
