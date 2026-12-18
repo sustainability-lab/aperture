@@ -47,9 +47,17 @@ function updateMean() {
   sliders.forEach((slider, i) => {
     scores.querySelector('output[for="' + slider.id + '"]').value = values[i].toFixed(2);
   });
-  document.querySelector('#mean').value = (values.reduce((a, b) => a + b) / values.length).toFixed(2);
+  const mean = values.reduce((a, b) => a + b) / values.length;
+  document.querySelector('#mean').value = mean.toFixed(2);
+  document.querySelector('#fill').style.width = (mean * 100) + '%';
+  const sum = values.map(value => value.toFixed(2)).join(' + ');
+  const sign = values.reduce((a, b) => a + Math.round(b * 100), 0) % 3 ? '≈' : '=';
+  document.querySelector('#equation').textContent = '(' + sum + ') ÷ 3 ' + sign + ' ' + mean.toFixed(2);
 }
 scores.addEventListener('input', updateMean);
+scores.addEventListener('change', updateMean);
+window.addEventListener('pageshow', updateMean);
+sliders.forEach(slider => { slider.disabled = false; });
 scores.addEventListener('reset', () => requestAnimationFrame(updateMean));
 updateMean();
 

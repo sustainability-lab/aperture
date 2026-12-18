@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/favicon.svg">
-<link rel="stylesheet" href="style.css">
-<script defer src="page.js"></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script defer src="page.js?v=4"></script>
 </head>
 <body>
 <header><a href="https://sustainability-lab.github.io/"><img src="images/logo-light.svg" width="177" height="34" alt="Sustainability Lab"></a>
@@ -56,13 +56,16 @@
 <p>A concept is a feature we can name and check in the image. The model first scores the evidence for each feature. Only those scores reach the classifier. That restriction is the bottleneck.</p>
 <div class="experiment">
 <figure><img src="images/concepts.webp" width="825" height="825" alt="A coal power plant. The coal yard is on the upper right, the cooling towers on the lower left, and the chimney near the centre."></figure>
-<form id="scores">
+<form id="scores" autocomplete="off">
 <h3>Try changing the evidence</h3>
-<p>Suppose the model mistook a shadow for a chimney. Lower the chimney score and watch the mean change.</p>
-<label>Coal yard <output for="yard">0.90</output><input id="yard" type="range" min="0" max="100" value="90"></label>
-<label>Cooling towers <output for="towers">0.80</output><input id="towers" type="range" min="0" max="100" value="80"></label>
-<label>Chimney <output for="stack">0.70</output><input id="stack" type="range" min="0" max="100" value="70"></label>
+<p>Suppose the model mistook a shadow for a chimney. Drag the chimney slider to 0.10. The plant score will fall from 0.80 to 0.60.</p>
+<label for="yard">Coal yard <output for="yard">0.90</output><input id="yard" type="range" disabled min="0" max="100" value="90"></label>
+<label for="towers">Cooling towers <output for="towers">0.80</output><input id="towers" type="range" disabled min="0" max="100" value="80"></label>
+<label for="stack">Chimney <output for="stack">0.70</output><input id="stack" type="range" disabled min="0" max="100" value="70"></label>
 <div class="mean">Coal power plant score <output id="mean" for="yard towers stack">0.80</output></div>
+<div class="score-track" aria-hidden="true"><div id="fill"></div></div>
+<div id="equation">(0.90 + 0.80 + 0.70) ÷ 3 = 0.80</div>
+<noscript>Enable JavaScript to adjust the scores.</noscript>
 <button type="reset">Reset scores</button>
 </form>
 </div>
