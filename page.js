@@ -71,3 +71,17 @@ stages.forEach((stage, i) => stage.addEventListener('click', () => {
   document.querySelector('#removal meter').value = Number(score);
   stages.forEach(b => b.setAttribute('aria-pressed', String(stage === b)));
 }));
+
+// Keep the poster and direct link usable without JavaScript.
+document.querySelector('.watch').addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const player = document.createElement('iframe');
+  player.title = 'APERTURE · ICLR 2027 research video';
+  player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  player.allowFullscreen = true;
+  player.referrerPolicy = 'strict-origin-when-cross-origin';
+  player.src = 'https://www.youtube-nocookie.com/embed/ArBkJPUCtKU?autoplay=1&playsinline=1';
+  event.currentTarget.replaceWith(player);
+  player.focus({preventScroll: true});
+});
