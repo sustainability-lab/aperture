@@ -16,7 +16,7 @@
 </head>
 <body>
 <header><a href="https://sustainability-lab.github.io/"><img src="images/logo-light.svg" width="177" height="34" alt="Sustainability Lab"></a>
-<nav><a href="#results">Results</a><a href="#citation">Cite</a><a href="https://openreview.net/pdf?id=KKXY4FEKLp">Paper ↗</a></nav></header>
+<nav><a href="#concepts">Method</a><a href="#results">Results</a><a href="https://openreview.net/pdf?id=KKXY4FEKLp">Paper ↗</a></nav></header>
 <main>
 <section class="hero">
 <h1><em>APERTURE</em>: <span>Training-Free</span> Multiscale Concept Bottlenecks for <span>Fine-Grained</span> Remote Sensing Recognition</h1>
@@ -40,14 +40,38 @@
 <section class="abstract"><h2>Abstract</h2>
 <p>Recognising an industrial facility from space often depends on small components that disappear when a satellite image is resized. APERTURE is a training-free concept bottleneck model that identifies facilities through their visible parts. For each part, a pretrained vision-language model searches for a region at the appropriate scale. It scores the part in both that region and the full image. These scores determine the prediction, so a reader can inspect the evidence for each component.</p>
 <p>We introduce SiFC, a benchmark of 800 sites in three countries. APERTURE achieves 80.19% macro-F1 on SiFC and 76.55% on a separate subset of the Functional Map of the World dataset. We also examine how scores respond when we remove parts from images and how updating descriptions helps recognise changes in brick kiln technology.</p></section>
+<section id="concepts">
+<small>01 &nbsp; / &nbsp; Method</small>
+<h2>What is a concept bottleneck?</h2>
+<p>A concept is a feature we can name and check in the image. The model first scores the evidence for each feature. Only those scores reach the classifier. That restriction is the bottleneck.</p>
+<div class="experiment">
+<figure><img src="images/concepts.webp" width="825" height="825" alt="A coal power plant. The coal yard is on the upper right, the cooling towers on the lower left, and the chimney near the centre."></figure>
+<form id="scores">
+<h3>Try changing the evidence</h3>
+<p>Suppose the model mistook a shadow for a chimney. Lower the chimney score and watch the mean change.</p>
+<label>Coal yard <output for="yard">0.90</output><input id="yard" type="range" min="0" max="100" value="90"></label>
+<label>Cooling towers <output for="towers">0.80</output><input id="towers" type="range" min="0" max="100" value="80"></label>
+<label>Chimney <output for="stack">0.70</output><input id="stack" type="range" min="0" max="100" value="70"></label>
+<div class="mean">Coal power plant score <output id="mean" for="yard towers stack">0.80</output></div>
+<button type="reset">Reset scores</button>
+</form>
+</div>
+<aside>Illustration with three adjustable scores. APERTURE averages all the concepts for each candidate class and selects the class with the highest mean. The sliders do not run the model.</aside>
+</section>
 <section class="split">
-<div><small>01 &nbsp; / &nbsp; Method</small><h2>Where should the model look?</h2></div>
-<div><p>Start with a list of visible clues for each facility type. For a power plant these might include a cooling tower, an ash pond and a chimney. Each clue, or <em>concept</em>, has a target crop size called its <strong>home scale</strong>.</p>
-<p>For the chimney above, a frozen vision-language model picks one of four quadrants, then repeats the choice until the view is 512 pixels wide. A separate question asks whether the chimney is visible. The model can still answer no.</p>
+<div><h2>How does APERTURE find each part?</h2><p>Each concept has a target crop size, its <em>home scale</em>. A wide view captures the coal yard. A tighter crop reveals the chimney.</p></div>
+<div><p>For the chimney above, a frozen vision-language model picks one of four quadrants, then repeats the choice until the view is 512 pixels wide. A separate question asks whether the chimney is visible. The model can still answer no.</p>
 <p>APERTURE turns the probabilities of “yes” and “no” into a score. In the main experiment the full image contributes 75% and the crop contributes 25%. We average the concept scores for each facility type and choose the highest. You can inspect the crops that contributed to that decision.</p>
 <aside>Interactive example adapted from Figure 3 of the paper. Yellow outlines mark the next view and, at 8×, the chimney. Imagery from Esri World Imagery Wayback.</aside></div>
 </section>
-<section id="results"><h2>Satellite image Facility Concepts (SiFC)</h2><div class="gallery"><figure><img loading="lazy" src="images/site0.webp" width="420" height="420" alt="Iron and steel seen from above"><figcaption>Iron and steel</figcaption></figure><figure><img loading="lazy" src="images/site1.webp" width="420" height="420" alt="Coal power seen from above"><figcaption>Coal power</figcaption></figure><figure><img loading="lazy" src="images/site2.webp" width="420" height="420" alt="Oil refinery seen from above"><figcaption>Oil refinery</figcaption></figure><figure><img loading="lazy" src="images/site3.webp" width="420" height="420" alt="Sewage treatment seen from above"><figcaption>Sewage treatment</figcaption></figure><figure><img loading="lazy" src="images/site4.webp" width="420" height="420" alt="Nuclear power seen from above"><figcaption>Nuclear power</figcaption></figure><figure><img loading="lazy" src="images/site5.webp" width="420" height="420" alt="LNG terminal seen from above"><figcaption>LNG terminal</figcaption></figure></div><aside>Figure 2 · Examples from China, India and the United States. Imagery from Esri World Imagery Wayback.</aside></section>
+<section id="results">
+<h2>Key results</h2>
+<div class="highlights">
+<div><small>Recognition</small><b>80.19%</b>Macro-F1 on SiFC, up from 70.40% using class names alone.</div>
+<div><small>Localization</small><b>11% → 35%</b>Mean centre-hit rate when we switch from the full image to the selected crop.</div>
+<div><small>Removing evidence</small><b>0.97 → 0.52</b>Mean coal plant score before and after digitally removing three parts across 15 images.</div>
+</div>
+<h3>SiFC · 800 sites across six facility types</h3><div class="gallery"><figure><img loading="lazy" src="images/site0.webp" width="420" height="420" alt="Iron and steel seen from above"><figcaption>Iron and steel</figcaption></figure><figure><img loading="lazy" src="images/site1.webp" width="420" height="420" alt="Coal power seen from above"><figcaption>Coal power</figcaption></figure><figure><img loading="lazy" src="images/site2.webp" width="420" height="420" alt="Oil refinery seen from above"><figcaption>Oil refinery</figcaption></figure><figure><img loading="lazy" src="images/site3.webp" width="420" height="420" alt="Sewage treatment seen from above"><figcaption>Sewage treatment</figcaption></figure><figure><img loading="lazy" src="images/site4.webp" width="420" height="420" alt="Nuclear power seen from above"><figcaption>Nuclear power</figcaption></figure><figure><img loading="lazy" src="images/site5.webp" width="420" height="420" alt="LNG terminal seen from above"><figcaption>LNG terminal</figcaption></figure></div><aside>Figure 2 · Examples from China, India and the United States. Imagery from Esri World Imagery Wayback.</aside></section>
 <section class="split">
 <div><small>02 &nbsp; / &nbsp; SiFC benchmark</small><h2>What does the closer look add?</h2>
 <p>We compare three ways of asking the same model to identify a facility. The first uses only class names. The second describes the parts. The third also searches for each part at its home scale.</p></div>
@@ -80,11 +104,24 @@
 <aside><a href="https://openreview.net/forum?id=KKXY4FEKLp&amp;noteId=YLJ4WGQvH3">Full localization test</a> · <a href="https://openreview.net/forum?id=KKXY4FEKLp&amp;noteId=RmvhvQ8QaD">Inference cost</a></aside>
 </div>
 </section>
+<section id="removal">
+<small>04 &nbsp; / &nbsp; Visual intervention</small>
+<h2>What happens when we erase the parts?</h2>
+<p>Changing a score tells us how the classifier works. Changing the image tests whether the model actually responds to the visual evidence. Step through the cumulative edits below.</p>
+<div class="experiment">
+<figure><div class="edited-view"><img id="edited" width="404" height="284" src="images/remove0.webp" alt="Original coal plant with stockpile, cooling towers and chimney"><span aria-hidden="true"></span></div><figcaption id="stage">Original image</figcaption></figure>
+<div class="measure"><h3>Mean coal power plant score</h3>
+<output id="measured">0.9736</output><meter min="0" max="1" value="0.9736" aria-label="Mean coal power plant score"></meter>
+<div class="editSteps" role="group" aria-label="Cumulative image edits">
+<button aria-pressed="true">Original</button><button aria-pressed="false">− Chimney</button><button aria-pressed="false">− Towers</button><button aria-pressed="false">− Stockpile</button>
+</div></div></div>
+<aside>Figure 5 · One example site is shown. Each score is the mean over 15 coal power plant images at that step. The yellow outline marks the latest edit.</aside>
+</section>
 <section class="split">
-<div><small>04 &nbsp; / &nbsp; Field application</small><h2>What if the technology changes?</h2><figure><img loading="lazy" src="images/kiln.webp" alt="The same brick kiln in 2019 and after conversion to zigzag firing in 2025"><figcaption>2019 · Fixed chimney &nbsp; → &nbsp; 2025 · Zigzag</figcaption></figure></div>
+<div><small>05 &nbsp; / &nbsp; Field application</small><h2>What if the technology changes?</h2><figure><img loading="lazy" src="images/kiln.webp" alt="The same brick kiln in 2019 and after conversion to zigzag firing in 2025"><figcaption>2019 · Fixed chimney &nbsp; → &nbsp; 2025 · Zigzag</figcaption></figure></div>
 <div><p>When brick kilns switch to zigzag firing, the visual clues change. At 100 sites that had converted, we added descriptions of zigzag kilns and kept the model weights fixed. The mean conversion score rose from <strong>0.343 to 0.727</strong>.</p><aside>Figure 4 · These scores measure the model’s response to the change. They do not measure emissions.</aside></div>
 </section>
-<section class="split" id="citation"><div><small>05 &nbsp; / &nbsp; Citation</small><h2>BibTeX</h2><a href="aperture.bib" download>Download BibTeX ↓</a></div>
+<section class="split" id="citation"><div><small>06 &nbsp; / &nbsp; Citation</small><h2>BibTeX</h2><a href="aperture.bib" download>Download BibTeX ↓</a></div>
 <pre>
 @inproceedings{mondal2027aperture,
   title = {{APERTURE}: Training-Free Multiscale Concept Bottlenecks for Fine-Grained Remote Sensing Recognition},

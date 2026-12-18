@@ -39,3 +39,35 @@ viewer.addEventListener('keydown', event => {
   next.click();
   next.focus();
 });
+
+const scores = document.querySelector('#scores');
+const sliders = [...scores.querySelectorAll('input')];
+function updateMean() {
+  const values = sliders.map(slider => slider.valueAsNumber / 100);
+  sliders.forEach((slider, i) => {
+    scores.querySelector('output[for="' + slider.id + '"]').value = values[i].toFixed(2);
+  });
+  document.querySelector('#mean').value = (values.reduce((a, b) => a + b) / values.length).toFixed(2);
+}
+scores.addEventListener('input', updateMean);
+scores.addEventListener('reset', () => requestAnimationFrame(updateMean));
+updateMean();
+
+// Figure 5 reports group means, not per-image predictions.
+const edits = [
+  ['Original image', '0.9736'],
+  ['Chimney removed', '0.8291'],
+  ['Chimney and cooling towers removed', '0.6108'],
+  ['Chimney, cooling towers and coal stockpile removed', '0.5209']
+];
+const stages = document.querySelectorAll('.editSteps button');
+stages.forEach((stage, i) => stage.addEventListener('click', () => {
+  const [description, score] = edits[i];
+  const image = document.querySelector('#edited');
+  image.src = 'images/remove' + i + '.webp';
+  image.alt = 'Coal power plant. ' + description;
+  document.querySelector('#stage').textContent = description;
+  document.querySelector('#measured').value = score;
+  document.querySelector('#removal meter').value = Number(score);
+  stages.forEach(b => b.setAttribute('aria-pressed', String(stage === b)));
+}));

@@ -5,3 +5,5 @@ Static project page for Rishabh Mondal, Nipun Batra and Utkarsh Mall. Run `pytho
 The four views are a walkthrough of [Figure 3](https://openreview.net/pdf?id=KKXY4FEKLp), arranged by row (1×, 2× on top, 4×, 8× below). The UI adds outlines to guide the reader. The facility gallery and kiln comparison adapt Figures 2 and 4. This is a paper illustration, not live inference. Image source is Esri World Imagery Wayback. The paper is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party imagery retains its own terms.
 
 Recognition and conversion results are from Table 1 and Figure 4. The [full localization analysis](https://openreview.net/forum?id=KKXY4FEKLp&noteId=YLJ4WGQvH3) and [timings](https://openreview.net/forum?id=KKXY4FEKLp&noteId=RmvhvQ8QaD) come from the author responses. The title follows the revised PDF.
+
+The concept sliders use illustrative values to demonstrate averaging. The removal experiment uses Figure 5 of the paper. Each listed value is the APERTURE mean across 15 images. The four views show one of those sites with cumulative edits, with outlines added for clarity.
